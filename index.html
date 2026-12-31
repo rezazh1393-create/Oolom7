@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سفر دانشمند کوچک — علوم هفتم</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,sans-serif;background:linear-gradient(135deg,#eef3ff,#f5f0ff);min-height:100vh;color:#222}
+#app{max-width:960px;margin:0 auto;padding:20px}
+.screen{display:none}.screen.active{display:block;animation:fi .4s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 6px 24px rgba(80,60,160,.12);margin-bottom:16px}
+h1,h2,h3{color:#4a2e8a;margin-top:0}
+.btn{font-family:inherit;font-size:15px;padding:10px 18px;border-radius:10px;border:none;cursor:pointer;background:#6b4bc2;color:#fff;transition:.2s}
+.btn:hover{background:#573aa5;transform:translateY(-1px)}
+.btn.ghost{background:#eee;color:#333}.btn.small{padding:6px 12px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+input,textarea,select{font-family:inherit;font-size:15px;padding:8px 12px;border:2px solid #ddd;border-radius:10px;width:100%;margin-top:4px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#6b4bc2}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.chip{background:#f3f0ff;border:2px solid #d8ccff;border-radius:12px;padding:12px;cursor:pointer;transition:.2s;position:relative}
+.chip:hover{border-color:#6b4bc2;transform:translateY(-2px)}
+.chip .num{display:inline-block;background:#6b4bc2;color:#fff;border-radius:8px;padding:2px 8px;font-size:12px;margin-bottom:6px}
+.chip .done{position:absolute;top:8px;left:8px;color:#2a9d2a;font-weight:bold;font-size:18px}
+.pb{height:8px;background:#e5e0f5;border-radius:5px;overflow:hidden;margin-top:8px}
+.pb>div{height:100%;background:linear-gradient(90deg,#6b4bc2,#9d7be8);transition:.4s}
+.pm{background:#fdfbff;border:2px solid #e0d8f5;border-radius:12px;padding:24px;position:relative;min-height:220px}
+.pn{font-size:13px;color:#8a7bb8;margin-bottom:12px;font-weight:bold}
+.pl{padding:8px 12px;margin:4px 0;border-radius:8px;line-height:1.9;font-size:15px;border-right:4px solid transparent}
+.pl.hl{background:#fff3cd;border-right-color:#f0a500;animation:ph 1.6s ease-in-out infinite;font-weight:bold}
+@keyframes ph{0%,100%{background:#fff3cd;box-shadow:0 0 0 0 rgba(240,165,0,.4)}50%{background:#fff8e1;box-shadow:0 0 0 8px rgba(240,165,0,0)}}
+.qc{background:#fff;border-radius:16px;padding:22px;box-shadow:0 6px 24px rgba(80,60,160,.12);margin-top:16px}
+.qt{font-size:17px;font-weight:bold;margin-bottom:14px;color:#2a1a5a;line-height:1.7}
+.opt{display:block;width:100%;text-align:right;font-family:inherit;font-size:15px;padding:14px 18px;border:2px solid #e0d8f5;background:#faf8ff;border-radius:12px;cursor:pointer;margin-bottom:8px;transition:.15s}
+.opt:hover:not(:disabled){border-color:#6b4bc2;background:#f3f0ff}
+.opt.correct{background:#d8f5d8;border-color:#2a9d2a;color:#1a5f1a}
+.opt.wrong{background:#fde0e0;border-color:#d22;color:#a11}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;padding:12px;border-radius:10px;font-size:14px;line-height:1.8}
+.fb.ok{background:#d8f5d8;border-right:4px solid #2a9d2a}
+.fb.no{background:#fde0e0;border-right:4px solid #d22}
+.tm{background:#4a2e8a;color:#fff;padding:6px 16px;border-radius:20px;font-weight:bold;font-size:15px}
+.tm.warn{background:#d22;animation:bk 1s infinite}
+@keyframes bk{50%{opacity:.5}}
+.rr{display:flex;justify-content:space-between;padding:10px;border-bottom:1px dashed #ddd;align-items:center;gap:12px}
+.stars{color:#f0a500;font-size:28px}
+.badge{display:inline-block;background:#6b4bc2;color:#fff;padding:3px 10px;border-radius:16px;font-size:12px;margin:2px}
+.creator{text-align:center;color:#7a6ba8;font-size:13px;margin-top:24px;line-height:1.9;padding:12px}
+.creator b{color:#4a2e8a}
+@media(max-width:600px){.qt{font-size:15px}.opt{font-size:14px;padding:12px}.pl{font-size:14px}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<div class="screen active" id="screen-login">
+  <div class="card" style="text-align:center;max-width:520px;margin:40px auto">
+    <div style="font-size:56px">🧪</div>
+    <h1>سفر دانشمند کوچک</h1>
+    <p style="color:#666">علوم تجربی پایه هفتم — دوره اول متوسطه</p>
+    <input type="text" id="inpName" placeholder="نام و نام خانوادگی" autofocus>
+    <input type="text" id="inpClass" placeholder="کلاس (مثلاً ۷/۲)" style="margin-top:10px">
+    <div style="margin-top:16px"><button class="btn" onclick="doLogin()">شروع بازی</button></div>
+    <div class="creator">ساختهٔ <b>رضا ژانداری</b><br>گروه <b>استودیوی آردو</b></div>
+  </div>
+</div>
+
+<div class="screen" id="screen-home">
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div><h2 style="margin:0">👋 سلام <span id="homeName"></span></h2>
+      <p style="color:#666;margin:4px 0 0;font-size:14px">کلاس: <span id="homeClass"></span></p></div>
+      <div class="row">
+        <button class="btn" onclick="openExam()">📝 آزمون جامع</button>
+        <button class="btn ghost" onclick="showReport()">📊 کارنامه</button>
+        <button class="btn ghost" onclick="logout()">🚪 خروج</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>فصل‌های علوم هفتم</h2>
+    <p style="color:#666;font-size:14px">روی هر فصل کلیک کن تا با انیمیشن و سؤال‌های تعاملی یاد بگیری.</p>
+    <div class="cg" id="chapterGrid"></div>
+  </div>
+  <div class="creator">ساختهٔ <b>رضا ژانداری</b> — گروه <b>استودیوی آردو</b></div>
+</div>
+
+<div class="screen" id="screen-chapter">
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <button class="btn ghost small" onclick="backHome()">← بازگشت</button>
+      <div id="chapTitle" style="font-weight:bold;color:#4a2e8a"></div>
+      <div class="row">
+        <button class="btn small ghost" onclick="speakQuestion()" title="خواندن سؤال">🔊</button>
+        <div class="pb" style="width:120px"><div id="chapProg"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pm" id="pageMock"></div>
+  <div class="qc">
+    <div class="qt" id="qText"></div>
+    <div id="qOpts"></div>
+    <div id="qFeedback"></div>
+    <div style="text-align:left;margin-top:16px">
+      <button class="btn" id="btnNext" onclick="nextQ()" style="display:none">سؤال بعد ←</button>
+      <button class="btn" id="btnFinish" onclick="finishChapter()" style="display:none">پایان فصل ✓</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-exam">
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div class="row">
+        <button class="btn ghost small" onclick="confirmExitExam()">✕ خروج</button>
+        <span id="examProg" style="color:#666;font-size:14px"></span>
+      </div>
+      <div class="tm" id="examTimer">۰۳:۰۰</div>
+    </div>
+  </div>
+  <div class="qc">
+    <div class="qt" id="examQ"></div>
+    <div id="examOpts"></div>
+  </div>
+</div>
+
+<div class="screen" id="screen-examResult">
+  <div class="card" style="text-align:center">
+    <h1 id="resTitle">🎉</h1>
+    <div class="stars" id="resStars"></div>
+    <p id="resScore" style="font-size:20px;font-weight:bold"></p>
+    <p id="resTime" style="color:#666"></p>
+    <div class="row" style="justify-content:center;margin-top:20px">
+      <button class="btn" onclick="backHome()">بازگشت به خانه</button>
+      <button class="btn ghost" onclick="showReport()">مشاهده کارنامه</button>
+    </div>
+  </div>
+  <div class="card"><h2>مرور پاسخ‌ها</h2><div id="resReview"></div></div>
+</div>
+
+<div class="screen" id="screen-report">
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <button class="btn ghost small" onclick="backHome()">← بازگشت</button>
+      <h2 style="margin:0">📊 کارنامه دانش‌آموز</h2>
+      <button class="btn small" onclick="window.print()">🖨️ چاپ</button>
+    </div>
+  </div>
+  <div class="card" id="reportHeader"></div>
+  <div class="card" id="reportChapters"></div>
+  <div class="card" id="reportExams"></div>
+  <div class="creator">ساختهٔ <b>رضا ژانداری</b> — گروه <b>استودیوی آردو</b></div>
+</div>
+
+</div>
+
+<script>
+/* ============================================================
+   📚 داده‌های ۱۵ فصل
+   ============================================================ */
+const CH=[
+{id:1,t:"تفکر و تجربه",sp:2,q:[
+{p:2,x:["دانشمندان برای شناخت جهان از روش علمی استفاده می‌کنند.","مراحل روش علمی: پرسش، پیش‌بینی، آزمایش، مشاهده، نتیجه‌گیری.","جابر بن حیان بر انجام هدفمند و نظام‌مند فعالیت‌های تجربی تأکید داشت."],h:1,q:"در روش علمی، بعد از طرح پرسش چه مرحله‌ای می‌آید؟",o:["نتیجه‌گیری","پیش‌بینی","ارائه گزارش","ثبت اختراع"],c:1,e:"در روش علمی، پس از پرسش، پیش‌بینی (فرضیه) مطرح می‌شود."},
+{p:3,x:["آزمایش باید با ثبت پیش‌بینی و سپس انجام آزمایش انجام شود.","در آزمایشگاه باید از دستکش و محافظ چشم و پوست استفاده کرد.","مواد خطرناک باید با نظارت معلم به کار روند."],h:1,q:"هنگام استفاده از جوهر نمک و گوگرد چه باید کرد؟",o:["دستکش و محافظ چشم","فقط ماسک","بدون محافظ","فقط عینک"],c:0,e:"این مواد باید با دستکش و محافظ چشم و پوست به کار روند."},
+{p:4,x:["علم تجربی: شناخت جهان با حواس و آزمایش.","فناوری: تبدیل علم به عمل و ساخت فرآورده‌ها.","ساخت خودرو، تلفن و دارو نمونه‌های تبدیل علم به فناوری هستند."],h:1,q:"«تبدیل علم به عمل» تعریف کدام است؟",o:["علم تجربی","فناوری","فرضیه","نظریه"],c:1,e:"فناوری همان تبدیل علم به عمل است."},
+{p:4,x:["جابر بن حیان از دانشمندان مسلمان و شاگرد امام صادق(ع) بود.","او بر اجرای هدفمند و نظام‌دار فعالیت‌های تجربی تأکید داشت.","دانشمندان هسته‌ای ایران جان خود را برای پیشرفت کشور دادند."],h:0,q:"جابر بن حیان بیشتر به چه چیزی تأکید داشت؟",o:["حفظ کتاب","اجرای هدفمند فعالیت تجربی","فقط مشاهده","ساخت وسیله"],c:1,e:"او بر اجرای هدفمند و نظام‌مند فعالیت‌های تجربی تأکید داشت."}]},
+{id:2,t:"اندازه‌گیری در علوم تجربی و ابزارهای آن",sp:6,q:[
+{p:6,x:["برای اندازه‌گیری طول از متر، جرم از ترازو، و حجم مایع از استوانه مدرج استفاده می‌شود.","یکای اصلی طول در SI «متر» است.","یکای اصلی جرم در SI «کیلوگرم» است."],h:0,q:"برای اندازه‌گیری حجم مایع از کدام وسیله استفاده می‌شود؟",o:["ترازو","استوانه مدرج","خط‌کش","دماسنج"],c:1,e:"استوانه مدرج برای اندازه‌گیری حجم مایع‌هاست."},
+{p:7,x:["یکای اصلی طول در SI متر است.","یکای اصلی جرم در SI کیلوگرم است.","یکای اصلی زمان ثانیه است."],h:1,q:"یکای اصلی جرم در SI کدام است؟",o:["گرم","کیلوگرم","نیوتن","متر"],c:1,e:"یکای اصلی جرم در SI کیلوگرم است."},
+{p:7,x:["هر ابزار دقت مشخصی دارد.","هرچه دقت ابزار بیشتر باشد، اندازه‌گیری دقیق‌تر است.","در گزارش اندازه‌گیری باید یکا را ذکر کرد."],h:0,q:"کدام ابزار دقت بیشتری دارد؟",o:["خط‌کش با دقت ۱ میلی‌متر","خط‌کش با دقت ۱ سانتی‌متر","هر دو یکسان","متر پارچه‌ای"],c:0,e:"هرچه دقت ابزار بیشتر باشد، اندازه‌گیری دقیق‌تر است."},
+{p:8,x:["حجم مایع با استوانه مدرج و با واحد میلی‌لیتر اندازه‌گیری می‌شود.","هنگام خواندن سطح مایع، چشم باید هم‌سطح سطح مایع باشد.","در استوانه مدرج، سطح مایع را از پایین هلال می‌خوانیم."],h:0,q:"هنگام خواندن سطح مایع، چشم چگونه باشد؟",o:["از بالا","از پایین","هم‌سطح مایع","به‌صورت کج"],c:2,e:"چشم باید هم‌سطح سطح مایع باشد تا خطای دید نداشته باشیم."}]},
+{id:3,t:"اتم‌ها؛ الفبای مواد",sp:13,q:[
+{p:13,x:["همه مواد از ذره‌های بسیار کوچکی به نام «اتم» ساخته شده‌اند.","اتم‌ها آن‌قدر کوچک‌اند که با میکروسکوپ معمولی دیده نمی‌شوند.","اتم‌های یک عنصر با هم یکسان هستند."],h:0,q:"همه مواد از چه چیزی ساخته شده‌اند؟",o:["مولکول","اتم","سلول","بافت"],c:1,e:"همه مواد از ذره‌های بسیار کوچکی به نام اتم ساخته شده‌اند."},
+{p:14,x:["اتم‌ها به هم می‌پیوندند و مولکول می‌سازند.","مولکول آب از دو اتم هیدروژن و یک اتم اکسیژن ساخته شده است.","نماد شیمیایی اکسیژن O است."],h:1,q:"مولکول آب از چه اتم‌هایی ساخته شده است؟",o:["یک هیدروژن، دو اکسیژن","دو هیدروژن، یک اکسیژن","دو هیدروژن، دو اکسیژن","یک هیدروژن، یک اکسیژن"],c:1,e:"مولکول آب = ۲ هیدروژن + ۱ اکسیژن."},
+{p:14,x:["هر عنصر نماد شیمیایی خاص خود را دارد.","نماد اکسیژن O، هیدروژن H، کربن C و آهن Fe است.","نمادها از یک یا دو حرف تشکیل شده‌اند."],h:0,q:"نماد شیمیایی اکسیژن کدام است؟",o:["O","H","C","Fe"],c:0,e:"نماد اکسیژن O است."},
+{p:15,x:["عنصر: ماده‌ای که از یک نوع اتم ساخته شده است.","ترکیب: ماده‌ای که از دو یا چند عنصر ساخته شده است.","خواص ماده به نوع اتم‌ها و نحوه اتصال آن‌ها بستگی دارد."],h:0,q:"ماده‌ای که فقط از یک نوع اتم ساخته شده چه نام دارد؟",o:["ترکیب","عنصر","مخلوط","محلول"],c:1,e:"عنصر ماده‌ای است که از یک نوع اتم ساخته شده است."}]},
+{id:4,t:"مواد پیرامون ما",sp:25,q:[
+{p:25,x:["مواد به دو دسته خالص و مخلوط تقسیم می‌شوند.","مخلوط از دو یا چند ماده درست شده است.","محلول مخلوطی یکنواخت است."],h:1,q:"مخلوط از چه چیزی درست شده است؟",o:["یک نوع ماده","دو یا چند ماده","فقط فلز","فقط گاز"],c:1,e:"مخلوط از دو یا چند ماده تشکیل شده است."},
+{p:26,x:["محلول: مخلوطی یکنواخت از حل‌شونده و حلال.","در محلول، مواد به‌طور یکنواخت پخش شده‌اند.","مثال: آب نمک، محلول است."],h:0,q:"کدام‌یک محلول است؟",o:["آب و روغن","آب نمک","آب و گچ","آب و نشاسته"],c:1,e:"آب نمک محلولی یکنواخت است."},
+{p:27,x:["اسید و باز از مواد مهم هستند.","کاغذ تورنسل برای شناسایی اسید و باز به کار می‌رود.","اسید تورنسل آبی را قرمز و باز تورنسل قرمز را آبی می‌کند."],h:1,q:"با کاغذ تورنسل چه چیزی را می‌توان تشخیص داد؟",o:["دما","اسید و باز","چگالی","جرم"],c:1,e:"کاغذ تورنسل برای شناسایی اسید و باز است."},
+{p:28,x:["ماده خالص فقط از یک نوع ماده ساخته شده است.","عنصر و ترکیب، ماده خالص‌اند.","مخلوط از دو یا چند ماده ساخته شده است."],h:0,q:"کدام ماده خالص است؟",o:["هوا","آب مقطر","آب نمک","شربت"],c:1,e:"آب مقطر ماده‌ای خالص است."}]},
+{id:5,t:"از معدن تا خانه",sp:36,q:[
+{p:36,x:["سنگ معدن ماده‌ای است که از آن فلز استخراج می‌شود.","آهن از سنگ آهن استخراج می‌شود.","برای استخراج فلز از سنگ معدن، مراحل مختلفی طی می‌شود."],h:0,q:"سنگ معدن چیست؟",o:["سنگ ساختمانی","ماده‌ای که فلز از آن استخراج می‌شود","نوعی سوخت","نوعی آلیاژ"],c:1,e:"سنگ معدن ماده‌ای است که فلز از آن استخراج می‌شود."},
+{p:38,x:["آلیاژ مخلوطی از دو یا چند فلز است.","فولاد آلیاژی از آهن و کربن است.","برنج آلیاژی از مس و روی است."],h:1,q:"فولاد آلیاژی از چه موادی است؟",o:["آهن و کربن","مس و روی","آهن و طلا","آلومینیوم و کربن"],c:0,e:"فولاد آلیاژی از آهن و کربن است."},
+{p:38,x:["برنج آلیاژی از مس و روی است.","آلیاژها اغلب خواص بهتری از فلزهای خالص دارند.","آلیاژسازی یکی از روش‌های بهبود خواص فلزها است."],h:0,q:"برنج آلیاژی از چه فلزهایی است؟",o:["آهن و کربن","مس و روی","آهن و مس","طلا و نقره"],c:1,e:"برنج آلیاژی از مس و روی است."},
+{p:39,x:["فلزها در معادن به‌صورت ترکیب با مواد دیگر یافت می‌شوند.","استخراج فلز نیازمند فرآیندهای مختلف است.","بازیافت فلزها به حفظ منابع کمک می‌کند."],h:0,q:"فلزها در طبیعت بیشتر به چه صورت یافت می‌شوند؟",o:["خالص","ترکیب با مواد دیگر","به‌صورت گاز","به‌صورت مایع"],c:1,e:"فلزها اغلب به‌صورت ترکیب با مواد دیگر یافت می‌شوند."}]},
+{id:6,t:"سفر آب روی زمین",sp:48,q:[
+{p:48,x:["آب در طبیعت در چرخه‌ای به نام چرخه آب حرکت می‌کند.","مراحل چرخه آب: تبخیر، میعان، بارش.","خورشید موتور چرخه آب است."],h:1,q:"مراحل چرخه آب به ترتیب کدام است؟",o:["بارش، تبخیر، میعان","تبخیر، میعان، بارش","میعان، تبخیر، بارش","بارش، میعان، تبخیر"],c:1,e:"تبخیر ← میعان ← بارش."},
+{p:50,x:["بیشتر آب کره زمین شور است.","تنها حدود ۲/۵ درصد آب زمین شیرین است.","از این مقدار کم هم بخش زیادی در یخچال‌ها و قطب‌ها است."],h:1,q:"چند درصد آب زمین شیرین است؟",o:["حدود ۲/۵ درصد","حدود ۵۰ درصد","حدود ۷۵ درصد","حدود ۹۷/۵ درصد"],c:0,e:"تنها حدود ۲/۵ درصد آب زمین شیرین است."},
+{p:51,x:["سد برای ذخیره آب ساخته می‌شود.","سد کرخه بزرگ‌ترین سد خاکی-رسی خاورمیانه است.","سدها به کنترل سیلاب و تولید برق هم کمک می‌کنند."],h:1,q:"بزرگ‌ترین سد خاکی-رسی خاورمیانه کدام است؟",o:["سد کرخه","سد کارون","سد سفیدرود","سد لتیان"],c:0,e:"سد کرخه بزرگ‌ترین سد خاکی-رسی خاورمیانه است."},
+{p:52,x:["حوضه آبریز منطقه‌ای است که آب‌های سطحی آن به یک رود می‌ریزد.","هر حوضه آبریز یک رود اصلی دارد.","آب‌های باران و چشمه‌ها به این حوضه می‌ریزند."],h:0,q:"حوضه آبریز چیست؟",o:["محلی برای ذخیره آب","منطقه‌ای که آب‌های سطحی به یک رود می‌ریزد","نوعی سد","نوعی دریاچه"],c:1,e:"حوضه آبریز منطقه‌ای است که آب‌های سطحی آن به یک رود می‌ریزد."}]},
+{id:7,t:"سفر آب درون زمین",sp:56,q:[
+{p:56,x:["بخشی از آب باران در خاک نفوذ می‌کند و آب زیرزمینی را می‌سازد.","آب زیرزمینی در لایه‌های نفوذپذیر زمین ذخیره می‌شود.","آبخوان لایه‌ای است که آب زیرزمینی در آن ذخیره می‌شود."],h:2,q:"آبخوان چیست؟",o:["لایه‌ای که آب در آن ذخیره می‌شود","نوعی چاه","نوعی قنات","نوعی سد"],c:0,e:"آبخوان لایه‌ای است که آب زیرزمینی در آن ذخیره می‌شود."},
+{p:58,x:["قنات مجرایی زیرزمینی برای انتقال آب است.","قنات از مناطق کوهستانی آب را به دشت‌ها می‌رساند.","قنات یکی از شاهکارهای مهندسی ایرانیان است."],h:0,q:"قنات چیست؟",o:["نوعی چاه","مجرایی زیرزمینی برای انتقال آب","نوعی سد","نوعی دریاچه"],c:1,e:"قنات مجرایی زیرزمینی برای انتقال آب است."},
+{p:59,x:["چاه برای برداشت آب زیرزمینی حفر می‌شود.","برداشت بی‌رویه آب زیرزمینی باعث افت سطح آب می‌شود.","حفاظت از آبخوان‌ها اهمیت زیادی دارد."],h:1,q:"برداشت بی‌رویه آب زیرزمینی چه پیامدی دارد؟",o:["افزایش آب","افت سطح آب زیرزمینی","بهبود آبخوان","بارش بیشتر"],c:1,e:"برداشت بی‌رویه باعث افت سطح آب زیرزمینی می‌شود."},
+{p:60,x:["آب زیرزمینی یکی از مهم‌ترین منابع آب شیرین است.","آلودگی آب‌های سطحی می‌تواند به آب‌های زیرزمینی نفوذ کند.","حفاظت از آبخوان‌ها وظیفه همه است."],h:0,q:"کدام‌یک از منابع مهم آب شیرین است؟",o:["آب دریا","آب زیرزمینی","آب شور","یخ دریا"],c:1,e:"آب زیرزمینی یکی از مهم‌ترین منابع آب شیرین است."}]},
+{id:8,t:"انرژی و تبدیل‌های آن",sp:66,q:[
+{p:66,x:["انرژی توانایی انجام کار است.","انرژی شکل‌های مختلفی دارد: حرکتی، پتانسیل، نورانی، گرمایی، صوتی، الکتریکی، شیمیایی و هسته‌ای.","یکای انرژی در SI ژول است."],h:0,q:"انرژی چیست؟",o:["توانایی انجام کار","نوعی ماده","نوعی نیرو","نوعی حرکت"],c:0,e:"انرژی توانایی انجام کار است."},
+{p:68,x:["انرژی از شکلی به شکل دیگر تبدیل می‌شود.","در لامپ، انرژی الکتریکی به نورانی و گرمایی تبدیل می‌شود.","در بدن ما، انرژی شیمیایی غذا به حرکت تبدیل می‌شود."],h:1,q:"در لامپ، انرژی الکتریکی به چه انرژی‌هایی تبدیل می‌شود؟",o:["نورانی و گرمایی","صوتی و حرکتی","شیمیایی و هسته‌ای","فقط گرمایی"],c:0,e:"در لامپ، انرژی الکتریکی به نورانی و گرمایی تبدیل می‌شود."},
+{p:69,x:["قانون پایستگی انرژی: انرژی نه ایجاد می‌شود نه از بین می‌رود، فقط تبدیل می‌شود.","مجموع انرژی در جهان ثابت است.","انرژی می‌تواند از شکلی به شکل دیگر تبدیل شود."],h:0,q:"قانون پایستگی انرژی چه می‌گوید؟",o:["انرژی ایجاد می‌شود","انرژی از بین می‌رود","انرژی فقط تبدیل می‌شود","انرژی ثابت نیست"],c:2,e:"انرژی نه ایجاد می‌شود و نه از بین می‌رود، فقط تبدیل می‌شود."},
+{p:70,x:["یکای انرژی در SI ژول است.","برای اندازه‌گیری انرژی از کالری هم استفاده می‌شود.","در تغذیه، انرژی غذا با کالری سنجیده می‌شود."],h:0,q:"یکای اصلی انرژی در SI کدام است؟",o:["نیوتن","ژول","وات","کالری"],c:1,e:"یکای اصلی انرژی در SI ژول است."}]},
+{id:9,t:"منابع انرژی",sp:77,q:[
+{p:77,x:["منابع انرژی به دو دسته تجدیدپذیر و تجدیدناپذیر تقسیم می‌شوند.","انرژی خورشیدی، بادی و آبی تجدیدپذیرند.","نفت، گاز و زغال‌سنگ تجدیدناپذیرند."],h:0,q:"کدام‌یک تجدیدپذیر است؟",o:["نفت","زغال‌سنگ","انرژی خورشیدی","گاز طبیعی"],c:2,e:"انرژی خورشیدی تجدیدپذیر است."},
+{p:79,x:["سوخت‌های فسیلی (نفت، گاز، زغال‌سنگ) تجدیدناپذیرند.","سوختن سوخت‌های فسیلی باعث آلودگی هوا می‌شود.","این منابع میلیون‌ها سال طول کشیده تا تشکیل شوند."],h:0,q:"کدام‌یک تجدیدناپذیر است؟",o:["باد","خورشید","نفت","آب"],c:2,e:"نفت تجدیدناپذیر است."},
+{p:80,x:["نیروگاه خورشیدی انرژی نور خورشید را به انرژی الکتریکی تبدیل می‌کند.","پنل‌های خورشیدی در مناطق آفتابی کاربرد زیادی دارند.","انرژی خورشیدی پاک و رایگان است."],h:0,q:"نیروگاه خورشیدی چه کاری انجام می‌دهد؟",o:["نور خورشید را به برق تبدیل می‌کند","آب را به بخار تبدیل می‌کند","باد را به برق تبدیل می‌کند","زغال‌سنگ می‌سوزاند"],c:0,e:"نیروگاه خورشیدی نور خورشید را به انرژی الکتریکی تبدیل می‌کند."},
+{p:81,x:["سوخت‌های فسیلی از بقایای جانداران میلیون‌ها سال پیش به وجود آمده‌اند.","سوزاندن این سوخت‌ها گازهای آلاینده تولید می‌کند.","کاهش مصرف سوخت‌های فسیلی به حفظ محیط زیست کمک می‌کند."],h:0,q:"سوخت‌های فسیلی از چه چیزی به وجود آمده‌اند؟",o:["بقایای جانداران میلیون‌ها سال پیش","سنگ‌های آتش‌فشانی","آب دریا","هوای فشرده"],c:0,e:"سوخت‌های فسیلی از بقایای جانداران میلیون‌ها سال پیش تشکیل شده‌اند."}]},
+{id:10,t:"گرما و بهینه‌سازی مصرف انرژی",sp:86,q:[
+{p:86,x:["گرما از جسم گرم‌تر به جسم سردتر منتقل می‌شود.","روش‌های انتقال گرما: هدایت، همرفت و تابش.","دما معیاری از گرمی یا سردی جسم است."],h:1,q:"روش‌های انتقال گرما کدام‌اند؟",o:["هدایت، همرفت، تابش","تبخیر، میعان، بارش","نفوذ، جذب، دفع","حرکت، سکون، شتاب"],c:0,e:"انتقال گرما با هدایت، همرفت و تابش انجام می‌شود."},
+{p:88,x:["عایق‌ها از انتقال گرما جلوگیری می‌کنند.","در ساختمان‌ها از عایق‌های گرمایی استفاده می‌شود تا انرژی کمتری مصرف شود.","پنجره‌های دوجداره یکی از انواع عایق‌بندی هستند."],h:0,q:"عایق‌های گرمایی چه کاری انجام می‌دهند؟",o:["گرما را تولید می‌کنند","از انتقال گرما جلوگیری می‌کنند","گرما را افزایش می‌دهند","گرما را می‌سوزانند"],c:1,e:"عایق‌ها از انتقال گرما جلوگیری می‌کنند."},
+{p:89,x:["دما معیاری برای سنجش گرمی یا سردی اجسام است.","دما با دماسنج اندازه‌گیری می‌شود.","یکای دما در SI کلوین است."],h:0,q:"دما با چه وسیله‌ای اندازه‌گیری می‌شود؟",o:["ترازو","دماسنج","استوانه مدرج","فشارسنج"],c:1,e:"دما با دماسنج اندازه‌گیری می‌شود."},
+{p:90,x:["بهینه‌سازی مصرف انرژی یعنی استفاده درست و کم از انرژی.","خاموش کردن لامپ‌های اضافه یکی از راه‌های صرفه‌جویی است.","استفاده از عایق‌بندی مناسب به کاهش مصرف انرژی کمک می‌کند."],h:0,q:"بهینه‌سازی مصرف انرژی یعنی چه؟",o:["استفاده بیشتر از انرژی","استفاده درست و بهینه از انرژی","قطع کامل انرژی","تولید بیشتر انرژی"],c:1,e:"بهینه‌سازی یعنی استفاده درست و بهینه از انرژی."}]},
+{id:11,t:"یاخته و سازمان‌بندی آن",sp:99,q:[
+{p:99,x:["یاخته (سلول) واحد ساختاری و عملی جانداران است.","همه جانداران از یاخته ساخته شده‌اند.","برخی جانداران تک‌یاخته‌ای و برخی پریاخته‌ای هستند."],h:0,q:"واحد ساختاری و عملی جانداران چه نام دارد؟",o:["بافت","یاخته (سلول)","اندام","دستگاه"],c:1,e:"یاخته (سلول) واحد ساختاری و عملی جانداران است."},
+{p:101,x:["هسته مرکز کنترل فعالیت‌های یاخته است.","میتوکندری نیروگاه یاخته است و انرژی تولید می‌کند.","غشای یاخته مرز یاخته است."],h:0,q:"مرکز کنترل فعالیت‌های یاخته کدام بخش است؟",o:["غشا","هسته","میتوکندری","ریبوزوم"],c:1,e:"هسته مرکز کنترل فعالیت‌های یاخته است."},
+{p:102,x:["میتوکندری انرژی مورد نیاز یاخته را تولید می‌کند.","به همین دلیل به آن نیروگاه یاخته می‌گویند.","یاخته‌های پرکار مثل یاخته‌های ماهیچه‌ای میتوکندری بیشتری دارند."],h:0,q:"کدام بخش یاخته انرژی تولید می‌کند؟",o:["هسته","غشا","میتوکندری","سیتوپلاسم"],c:2,e:"میتوکندری انرژی مورد نیاز یاخته را تولید می‌کند."},
+{p:103,x:["سازمان‌بندی جانداران: یاخته ← بافت ← اندام ← دستگاه ← جاندار.","چند یاخته هم‌شکل و هم‌کار، بافت را می‌سازند.","چند بافت با هم اندام را می‌سازند."],h:0,q:"ترتیب سازمان‌بندی جانداران کدام است؟",o:["اندام، یاخته، بافت","یاخته، بافت، اندام، دستگاه، جاندار","بافت، یاخته، اندام","دستگاه، اندام، بافت"],c:1,e:"ترتیب: یاخته ← بافت ← اندام ← دستگاه ← جاندار."}]},
+{id:12,t:"سفره سلامت",sp:107,q:[
+{p:107,x:["مواد مغذی شامل کربوهیدرات، پروتئین، چربی، ویتامین، مواد معدنی و آب است.","هر یک از این مواد نقش خاصی در بدن دارند.","تغذیه سالم یعنی استفاده متعادل از همه گروه‌های غذایی."],h:0,q:"کدام‌یک از مواد مغذی است؟",o:["کربوهیدرات","الکل","کافئین","رنگ خوراکی"],c:0,e:"کربوهیدرات یکی از مواد مغذی است."},
+{p:109,x:["ویتامین C در مرکبات فراوان است.","کمبود ویتامین C باعث بیماری اسکوربوت می‌شود.","میوه‌ها و سبزیجات منابع خوبی از ویتامین‌ها هستند."],h:0,q:"کدام خوراکی منبع خوب ویتامین C است؟",o:["برنج","مرکبات","گوشت قرمز","نان"],c:1,e:"مرکبات منبع خوب ویتامین C هستند."},
+{p:110,x:["پروتئین‌ها برای رشد و ترمیم بدن لازم‌اند.","گوشت، ماهی، تخم‌مرغ و حبوبات منابع پروتئین هستند.","نوجوانان به پروتئین بیشتری نیاز دارند."],h:1,q:"کدام خوراکی منبع خوب پروتئین است؟",o:["برنج","گوشت و حبوبات","شکر","روغن"],c:1,e:"گوشت، ماهی، تخم‌مرغ و حبوبات منبع پروتئین هستند."},
+{p:111,x:["صبحانه مهم‌ترین وعده غذایی روز است.","خوردن صبحانه به یادگیری و تمرکز کمک می‌کند.","صبحانه کامل باید مواد مغذی مختلفی داشته باشد."],h:0,q:"مهم‌ترین وعده غذایی روز کدام است؟",o:["ناهار","شام","صبحانه","میان‌وعده"],c:2,e:"صبحانه مهم‌ترین وعده غذایی روز است."}]},
+{id:13,t:"سفر غذا",sp:116,q:[
+{p:116,x:["گوارش از دهان شروع می‌شود.","در دهان، غذا جویده و با بزاق مخلوط می‌شود.","آنزیم‌های بزاق تجزیه نشاسته را آغاز می‌کنند."],h:0,q:"گوارش از کجا شروع می‌شود؟",o:["معده","دهان","روده باریک","مری"],c:1,e:"گوارش از دهان شروع می‌شود."},
+{p:118,x:["آنزیم‌ها مواد غذایی را به ذرات ساده‌تر تجزیه می‌کنند.","هر آنزیم کار مشخصی دارد.","آنزیم‌های گوارشی در بزاق، معده و روده ترشح می‌شوند."],h:0,q:"وظیفه آنزیم‌های گوارشی چیست؟",o:["تجزیه مواد غذایی","تولید خون","انتقال اکسیژن","ساخت استخوان"],c:0,e:"آنزیم‌ها مواد غذایی را تجزیه می‌کنند."},
+{p:119,x:["معده غذا را با اسید و آنزیم مخلوط می‌کند.","گوارش پروتئین‌ها در معده آغاز می‌شود.","غذای نیمه‌گوارش‌شده از معده به روده باریک می‌رود."],h:1,q:"گوارش پروتئین‌ها از کجا آغاز می‌شود؟",o:["دهان","معده","روده باریک","مری"],c:1,e:"گوارش پروتئین‌ها در معده آغاز می‌شود."},
+{p:121,x:["جذب بیشتر مواد غذایی در روده باریک انجام می‌شود.","روده باریک پرزهای فراوانی دارد که جذب را افزایش می‌دهند.","مواد جذب‌نشده به روده بزرگ می‌روند."],h:0,q:"بیشتر جذب مواد غذایی در کدام بخش انجام می‌شود؟",o:["معده","روده باریک","روده بزرگ","مری"],c:1,e:"بیشتر جذب مواد غذایی در روده باریک انجام می‌شود."}]},
+{id:14,t:"گردش مواد",sp:124,q:[
+{p:124,x:["قلب مانند پمپ، خون را در بدن به گردش درمی‌آورد.","قلب انسان چهار حفره دارد: دو دهلیز و دو بطن.","قلب در هر دقیقه چندین بار می‌تپد."],h:0,q:"وظیفه اصلی قلب چیست؟",o:["پمپ کردن خون در بدن","تولید گلبول قرمز","تجزیه غذا","تولید هورمون"],c:0,e:"قلب مانند پمپ، خون را در بدن به گردش درمی‌آورد."},
+{p:126,x:["سرخرگ‌ها خون را از قلب به بافت‌ها می‌برند.","سیاهرگ‌ها خون را از بافت‌ها به قلب بازمی‌گردانند.","مویرگ‌ها محل تبادل مواد بین خون و بافت‌ها هستند."],h:0,q:"کدام رگ خون را از قلب به بافت‌ها می‌برد؟",o:["سیاهرگ","سرخرگ","مویرگ","رگ لنفی"],c:1,e:"سرخرگ‌ها خون را از قلب به بافت‌ها می‌برند."},
+{p:127,x:["سیاهرگ‌ها خون را از بافت‌ها به قلب بازمی‌گردانند.","مویرگ‌ها محل تبادل مواد بین خون و بافت‌ها هستند.","مویرگ‌ها دیواره‌ای نازک دارند."],h:0,q:"کدام رگ خون را از بافت‌ها به قلب برمی‌گرداند؟",o:["سرخرگ","سیاهرگ","مویرگ","آئورت"],c:1,e:"سیاهرگ‌ها خون را از بافت‌ها به قلب بازمی‌گردانند."},
+{p:128,x:["گلبول‌های قرمز اکسیژن را در بدن حمل می‌کنند.","این کار با کمک هموگلوبین انجام می‌شود.","گلبول‌های سفید در دفاع از بدن نقش دارند."],h:0,q:"وظیفه گلبول‌های قرمز چیست؟",o:["حمل اکسیژن","دفاع از بدن","انعقاد خون","تولید آنزیم"],c:0,e:"گلبول‌های قرمز اکسیژن را در بدن حمل می‌کنند."}]},
+{id:15,t:"تبادل با محیط",sp:132,q:[
+{p:132,x:["تنفس، تبادل گازها بین جاندار و محیط است.","انسان از شش‌ها برای تبادل گازها استفاده می‌کند.","اکسیژن وارد بدن و دی‌اکسید کربن از بدن خارج می‌شود."],h:0,q:"تنفس یعنی چه؟",o:["تبادل گازها با محیط","خوردن غذا","گردش خون","دفع ادرار"],c:0,e:"تنفس، تبادل گازها بین جاندار و محیط است."},
+{p:134,x:["شش‌ها اندام اصلی تبادل گازها هستند.","در شش‌ها، اکسیژن وارد خون و دی‌اکسید کربن از خون خارج می‌شود.","شش‌ها از کیسه‌های هوایی فراوانی تشکیل شده‌اند."],h:0,q:"تبادل گازها در کدام اندام انجام می‌شود؟",o:["قلب","شش","کلیه","کبد"],c:1,e:"تبادل گازها در شش‌ها انجام می‌شود."},
+{p:135,x:["دیافراگم ماهیچه‌ای زیر شش‌ها است.","با پایین رفتن دیافراگم، هوا به شش‌ها وارد می‌شود (دم).","با بالا رفتن دیافراگم، هوا از شش‌ها خارج می‌شود (بازدم)."],h:1,q:"با پایین رفتن دیافراگم چه اتفاقی می‌افتد؟",o:["هوا از شش خارج می‌شود","هوا به شش وارد می‌شود","قلب می‌ایستد","تنفس قطع می‌شود"],c:1,e:"با پایین رفتن دیافراگم، هوا به شش‌ها وارد می‌شود (دم)."},
+{p:136,x:["تنفس یاخته‌ای با مصرف اکسیژن و تولید دی‌اکسید کربن انجام می‌شود.","این فرآیند در میتوکندری انجام می‌شود.","تنفس یاخته‌ای انرژی مورد نیاز یاخته را فراهم می‌کند."],h:0,q:"در تنفس یاخته‌ای چه چیزی مصرف و چه چیزی تولید می‌شود؟",o:["اکسیژن مصرف و دی‌اکسید کربن تولید می‌شود","دی‌اکسید کربن مصرف و اکسیژن تولید می‌شود","فقط اکسیژن تولید می‌شود","فقط آب مصرف می‌شود"],c:0,e:"تنفس یاخته‌ای با مصرف اکسیژن و تولید دی‌اکسید کربن انجام می‌شود."}]}
+];
+
+/* ================= State ================= */
+let state = {
+  user:null, progress:{}, exams:[],
+  currentChapter:null, currentQ:0, chapterScore:0,
+  examQs:[], examIdx:0, examScore:0, examLog:[],
+  examTimeLeft:180, examTimerId:null, examStartTime:0
+};
+
+/* ================= Storage ================= */
+function saveUser(){ localStorage.setItem('elm7_user', JSON.stringify(state.user)); }
+function saveProgress(){
+  localStorage.setItem('elm7_progress_'+state.user.name, JSON.stringify({
+    progress:state.progress, exams:state.exams
+  }));
+}
+function loadProgress(){
+  const raw = localStorage.getItem('elm7_progress_'+state.user.name);
+  if(raw){ try{ const d=JSON.parse(raw); state.progress=d.progress||{}; state.exams=d.exams||[]; }catch(e){} }
+}
+
+/* ================= Nav ================= */
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ================= Login ================= */
+function doLogin(){
+  const name = document.getElementById('inpName').value.trim();
+  const cls = document.getElementById('inpClass').value.trim();
+  if(!name){ alert('لطفاً نام خود را وارد کن.'); return; }
+  state.user = { name, className: cls||'—', joinedAt: Date.now() };
+  saveUser(); loadProgress();
+  document.getElementById('homeName').textContent = name;
+  document.getElementById('homeClass').textContent = state.user.className;
+  renderChapters(); show('screen-home');
+}
+function logout(){
+  if(!confirm('خروج از حساب؟ پیشرفتت ذخیره می‌شود.')) return;
+  state.user = null; localStorage.removeItem('elm7_user');
+  show('screen-login');
+}
+
+/* ================= Chapters grid ================= */
+function renderChapters(){
+  const grid = document.getElementById('chapterGrid'); grid.innerHTML = '';
+  CH.forEach(ch=>{
+    const p = state.progress[ch.id] || {done:[], best:0};
+    const done = p.done.length, total = ch.q.length, full = done===total;
+    const chip = document.createElement('div');
+    chip.className='chip';
+    chip.innerHTML = `<span class="num">فصل ${ch.id}</span>${full?'<span class="done">✓</span>':''}
+      <div style="font-weight:bold;font-size:14px;line-height:1.5">${ch.t}</div>
+      <div style="font-size:12px;color:#666;margin-top:4px">صفحه ${ch.sp} کتاب</div>
+      <div class="pb"><div style="width:${(done/total*100)}%"></div></div>
+      <div style="font-size:12px;color:#666;margin-top:4px">${done} از ${total} سؤال</div>`;
+    chip.onclick = ()=>openChapter(ch.id);
+    grid.appendChild(chip);
+  });
+}
+
+/* ================= Chapter mode ================= */
+function openChapter(chId){
+  state.currentChapter = chId; state.currentQ = 0; state.chapterScore = 0;
+  const ch = CH.find(c=>c.id===chId);
+  document.getElementById('chapTitle').textContent = `فصل ${ch.id}: ${ch.t}`;
+  show('screen-chapter'); renderChapterQ();
+}
+function renderChapterQ(){
+  const ch = CH.find(c=>c.id===state.currentChapter);
+  const q = ch.q[state.currentQ];
+  document.getElementById('chapProg').style.width = (state.currentQ/ch.q.length*100)+'%';
+  const pm = document.getElementById('pageMock');
+  pm.innerHTML = `<div class="pn">📖 کتاب علوم هفتم — فصل ${ch.id} — صفحه ${q.p}</div>`;
+  q.x.forEach((line,i)=>{
+    const div = document.createElement('div');
+    div.className = 'pl' + (i===q.h ? ' hl':'');
+    div.textContent = line;
+    pm.appendChild(div);
+  });
+  document.getElementById('qText').textContent = q.q;
+  const opts = document.getElementById('qOpts'); opts.innerHTML = '';
+  q.o.forEach((o,i)=>{
+    const b = document.createElement('button');
+    b.className = 'opt'; b.textContent = `${['الف','ب','ج','د'][i]}) ${o}`;
+    b.onclick = ()=>checkChapterAnswer(i,b);
+    opts.appendChild(b);
+  });
+  document.getElementById('qFeedback').innerHTML = '';
+  document.getElementById('btnNext').style.display = 'none';
+  document.getElementById('btnFinish').style.display = 'none';
+}
+function checkChapterAnswer(idx,btn){
+  const ch = CH.find(c=>c.id===state.currentChapter);
+  const q = ch.q[state.currentQ];
+  const fb = document.getElementById('qFeedback');
+  document.querySelectorAll('#qOpts .opt').forEach(b=>b.disabled=true);
+  if(idx === q.c){
+    btn.classList.add('correct'); fb.className='fb ok';
+    fb.textContent = '✅ درست! ' + q.e; state.chapterScore++;
+  }else{
+    btn.classList.add('wrong');
+    document.querySelectorAll('#qOpts .opt')[q.c].classList.add('correct');
+    fb.className='fb no';
+    fb.textContent = '❌ نه. پاسخ درست: ' + q.o[q.c] + ' — ' + q.e;
+  }
+  if(!state.progress[ch.id]) state.progress[ch.id] = {done:[], best:0};
+  if(!state.progress[ch.id].done.includes(state.currentQ)) state.progress[ch.id].done.push(state.currentQ);
+  if(state.chapterScore > (state.progress[ch.id].best||0)) state.progress[ch.id].best = state.chapterScore;
+  saveProgress();
+  if(state.currentQ < ch.q.length-1) document.getElementById('btnNext').style.display='inline-block';
+  else document.getElementById('btnFinish').style.display='inline-block';
+}
+function nextQ(){ state.currentQ++; renderChapterQ(); }
+function finishChapter(){
+  const ch = CH.find(c=>c.id===state.currentChapter);
+  alert(`پایان فصل ${ch.id}!\nپاسخ درست: ${state.chapterScore} از ${ch.q.length}`);
+  saveProgress(); renderChapters(); backHome();
+}
+function backHome(){ renderChapters(); show('screen-home'); }
+
+/* ================= Speech ================= */
+function speakQuestion(){
+  const ch = CH.find(c=>c.id===state.currentChapter);
+  const q = ch.q[state.currentQ];
+  if(!('speechSynthesis' in window)){ alert('مرورگر تو از گفتار پشتیبانی نمی‌کند.'); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(q.q);
+  u.lang = 'fa-IR'; u.rate = 0.95;
+  speechSynthesis.speak(u);
+}
+
+/* ================= Exam ================= */
+function openExam(){
+  if(!state.user) return;
+  if(!confirm('آزمون جامع ۱۵ سؤال از همه فصل‌ها. آماده‌ای؟')) return;
+  const all = [];
+  CH.forEach(ch=>ch.q.forEach((q,i)=>all.push({...q, chId:ch.id, chTitle:ch.t, qIndex:i})));
+  for(let i=all.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [all[i],all[j]]=[all[j],all[i]]; }
+  state.examQs = all.slice(0,15);
+  state.examIdx=0; state.examScore=0; state.examLog=[];
+  state.examTimeLeft=180; state.examStartTime=Date.now();
+  show('screen-exam'); renderExamQ(); startExamTimer();
+}
+function startExamTimer(){
+  clearInterval(state.examTimerId);
+  state.examTimerId = setInterval(()=>{
+    state.examTimeLeft--; updateTimerDisplay();
+    if(state.examTimeLeft<=0){ clearInterval(state.examTimerId); finishExam(); }
+  },1000);
+  updateTimerDisplay();
+}
+function updateTimerDisplay(){
+  const t = Math.max(0, state.examTimeLeft);
+  const m = Math.floor(t/60), s = t%60;
+  const el = document.getElementById('examTimer');
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.classList.toggle('warn', t<=30);
+}
+function renderExamQ(){
+  const q = state.examQs[state.examIdx];
+  document.getElementById('examProg').textContent = `سؤال ${state.examIdx+1} از ${state.examQs.length}`;
+  document.getElementById('examQ').textContent = `[فصل ${q.chId}: ${q.chTitle} — صفحه ${q.p}] ${q.q}`;
+  const opts = document.getElementById('examOpts'); opts.innerHTML='';
+  q.o.forEach((o,i)=>{
+    const b = document.createElement('button');
+    b.className='opt'; b.textContent = `${['الف','ب','ج','د'][i]}) ${o}`;
+    b.onclick = ()=>answerExam(i,b);
+    opts.appendChild(b);
+  });
+}
+function answerExam(idx,btn){
+  const q = state.examQs[state.examIdx];
+  const correct = idx === q.c;
+  document.querySelectorAll('#examOpts .opt').forEach(b=>b.disabled=true);
+  if(correct){ btn.classList.add('correct'); state.examScore++; }
+  else{ btn.classList.add('wrong'); document.querySelectorAll('#examOpts .opt')[q.c].classList.add('correct'); }
+  state.examLog.push({q, chosen:idx, correct});
+  setTimeout(()=>{
+    if(state.examIdx < state.examQs.length-1){ state.examIdx++; renderExamQ(); }
+    else finishExam();
+  }, 600);
+}
+function finishExam(){
+  clearInterval(state.examTimerId);
+  const total = state.examQs.length, correct = state.examScore;
+  const percent = Math.round(correct/total*100);
+  const timeUsed = Math.round((Date.now()-state.examStartTime)/1000);
+  state.exams.push({date:Date.now(), name:state.user.name, score:correct, total, percent, time:timeUsed});
+  saveProgress();
+  let title, stars;
+  if(percent>=90){ title='🏆 عالی!'; stars='⭐⭐⭐⭐⭐'; }
+  else if(percent>=75){ title='🌟 خیلی خوب!'; stars='⭐⭐⭐⭐'; }
+  else if(percent>=50){ title='👍 خوب'; stars='⭐⭐⭐'; }
+  else if(percent>=30){ title='📚 نیاز به تمرین'; stars='⭐⭐'; }
+  else{ title='💪 تلاش کن!'; stars='⭐'; }
+  document.getElementById('resTitle').textContent = title;
+  document.getElementById('resStars').textContent = stars;
+  document.getElementById('resScore').textContent = `${correct} پاسخ درست از ${total} (${percent}٪)`;
+  document.getElementById('resTime').textContent = `زمان: ${Math.floor(timeUsed/60)} دقیقه و ${timeUsed%60} ثانیه`;
+  const rev = document.getElementById('resReview'); rev.innerHTML='';
+  state.examLog.forEach((log,i)=>{
+    const div = document.createElement('div');
+    div.style.cssText='padding:12px;border-bottom:1px solid #eee;font-size:14px;line-height:1.8';
+    div.innerHTML = `<b>سؤال ${i+1} (فصل ${log.q.chId}):</b> ${log.q.q}<br>
+      <span style="color:${log.correct?'#2a9d2a':'#d22'}">${log.correct?'✓ پاسخ درست':'✗ پاسخ نادرست'}</span>
+      — پاسخ درست: <b>${log.q.o[log.q.c]}</b>`;
+    rev.appendChild(div);
+  });
+  show('screen-examResult');
+}
+function confirmExitExam(){
+  if(confirm('خروج از آزمون؟ نمره ثبت نمی‌شود.')){ clearInterval(state.examTimerId); show('screen-home'); }
+}
+
+/* ================= Report card ================= */
+function showReport(){
+  if(!state.user){ show('screen-login'); return; }
+  const totalPossible = CH.reduce((s,ch)=>s+ch.q.length,0);
+  const totalDone = CH.reduce((s,ch)=>s+((state.progress[ch.id]||{}).done||[]).length,0);
+  const overallPct = Math.round(totalDone/totalPossible*100);
+  const examAvg = state.exams.length ? Math.round(state.exams.reduce((s,e)=>s+e.percent,0)/state.exams.length) : 0;
+  document.getElementById('reportHeader').innerHTML = `
+    <h2 style="margin-top:0">👤 ${state.user.name}</h2>
+    <p style="color:#666;margin:0">کلاس: ${state.user.className} — عضویت: ${new Date(state.user.joinedAt).toLocaleDateString('fa-IR')}</p>
+    <div class="row" style="margin-top:16px;gap:24px">
+      <div><b style="font-size:24px;color:#6b4bc2">${overallPct}٪</b><br><small>پیشرفت کلی</small></div>
+      <div><b style="font-size:24px;color:#6b4bc2">${totalDone}/${totalPossible}</b><br><small>سؤال پاسخ‌داده</small></div>
+      <div><b style="font-size:24px;color:#6b4bc2">${state.exams.length}</b><br><small>آزمون</small></div>
+      <div><b style="font-size:24px;color:#6b4bc2">${examAvg}٪</b><br><small>میانگین آزمون</small></div>
+    </div>`;
+  const cc = document.getElementById('reportChapters');
+  cc.innerHTML = '<h3 style="margin-top:0">وضعیت فصل‌ها</h3>';
+  CH.forEach(ch=>{
+    const p = state.progress[ch.id] || {done:[], best:0};
+    const done = p.done.length, total = ch.q.length, pct = Math.round(done/total*100);
+    let badge = '<span class="badge" style="background:#aaa">شروع‌نشده</span>';
+    if(pct===100) badge = '<span class="badge">کامل ✓</span>';
+    else if(pct>=50) badge = '<span class="badge" style="background:#9d7be8">در حال یادگیری</span>';
+    else if(pct>0) badge = '<span class="badge" style="background:#c0a8f0">شروع‌شده</span>';
+    const row = document.createElement('div'); row.className='rr';
+    row.innerHTML = `<div style="flex:1">
+        <b>فصل ${ch.id}: ${ch.t}</b> ${badge}
+        <div class="pb" style="margin-top:6px"><div style="width:${pct}%"></div></div>
+      </div>
+      <div style="min-width:110px;text-align:left;color:#666;font-size:13px">${done} از ${total} (${pct}٪)</div>`;
+    cc.appendChild(row);
+  });
+  const ec = document.getElementById('reportExams');
+  ec.innerHTML = '<h3 style="margin-top:0">تاریخچه آزمون‌ها</h3>';
+  if(state.exams.length===0){ ec.innerHTML += '<p style="color:#666">هنوز آزمونی نداده‌ای.</p>'; }
+  else{
+    state.exams.slice().reverse().forEach((e,i)=>{
+      const row = document.createElement('div'); row.className='rr';
+      row.innerHTML = `<div><b>آزمون ${state.exams.length-i}</b> — ${new Date(e.date).toLocaleString('fa-IR')}</div>
+        <div><b style="color:#6b4bc2">${e.score}/${e.total} (${e.percent}٪)</b> — ${Math.floor(e.time/60)} دقیقه</div>`;
+      ec.appendChild(row);
+    });
+  }
+  show('screen-report');
+}
+
+/* ================= Init ================= */
+(function init(){
+  const saved = localStorage.getItem('elm7_user');
+  if(saved){
+    try{
+      state.user = JSON.parse(saved);
+      loadProgress();
+      document.getElementById('homeName').textContent = state.user.name;
+      document.getElementById('homeClass').textContent = state.user.className;
+      renderChapters(); show('screen-home'); return;
+    }catch(e){}
+  }
+  show('screen-login');
+})();
+
+document.getElementById('inpName').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('inpClass').focus(); });
+document.getElementById('inpClass').addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
+</script>
+</body>
+</html>
